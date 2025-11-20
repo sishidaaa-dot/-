@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+ <head>
+   <meta charset="UTF-8">
+   <title>飲みレベ</title>
+   <link rel="stylesheet" type="text/css" href="stylesheets_nomige-/nomige-_shokai.css">
+ </head>
+<body>
+  <header>
+  </header>
+
+  <div class="first-block">
+    <h3>飲みゲーガチャ</h3>
+    <h5>飲みゲーが出てくるガチャ。ガチャを回して新しい飲みゲーを取り入れよう！</h5>
+    <div class="row">
+      <button class="btn" onclick="genGame()">回す</button>
+    </div>
+    <div class="card" style="background:#444;margin-top:14px;">
+      <div id="gameName" style="font-weight:700;">（ゲーム名）</div>
+      <div id="gameRules" class="muted">（ルール）</div>
+    </div>
+    <div>
+      <button class="btn btn-ghost" onclick="copyText('gameName')">名前をコピー</button>
+      <button class="btn btn-ghost" onclick="copyText('gameRules')">ルールをコピー</button>
+    </div>
+  </div>
+  <script>
+    async function genGame(){
+      const res = await fetch('/nomige-/nomige-_gacha/random');
+      const j = await res.json();
+      document.getElementById('gameName').innerText = j.name;
+      document.getElementById('gameRules').innerText = j.rules;
+    }
+  </script>
+  <footer>
+    
+  </footer>
+</body>
+</html>

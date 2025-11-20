@@ -1,0 +1,19 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+header{
+  height: 60px;
+  background-color: #000;
+}
+
+.first-block {
+  height: 500px;
+  background-color: #ddd;
+}
+
+footer{
+  height: 50px;
+  background-color: #000;
+}

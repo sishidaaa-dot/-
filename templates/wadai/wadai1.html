@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+ <head>
+   <meta charset="UTF-8">
+   <title>飲みレベ</title>
+   <link rel="stylesheet" type="text/css" href="stylesheets_wadai/wadai1.css">
+ </head>
+<body>
+  <header class="header-nav">
+     <nav><a href="file:///C:/Users/%E3%81%97%E3%82%87%E3%81%86%E3%81%9F/Desktop/%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%83%88/FlaskTest/templates/kinouichiran/top/top.html">TOP</a></nav>
+  </header>
+
+  <div class="card">
+        <h3>飲み会で使える話題</h3>
+  </div>
+
+  <div class="row">
+      <label>モード</label>
+      <select id="mode">
+        <option value="">指定なし</option>
+        <option>大学生</option><option>社会人</option>
+      </select>
+
+      <label>関係性</label>
+      <select id="relation">
+        <option value="">指定なし</option>
+        <option>先輩-後輩</option><option>同僚</option><option>友人</option>
+      </select>
+
+      <label>トーン</label>
+      <select id="tone">
+        <option value="">指定なし</option>
+        <option>共感系</option><option>前向き</option><option>くだらない</option>
+      </select>
+    </div>
+
+    <div class="card" style="background:#0f1; margin-top:12px;">
+      <label style="display:block; margin-bottom:6px;">自由指示（任意・例: 旅行の失敗談で盛り上がる短い話題）</label>
+      <textarea id="q" style="width:100%; height:72px; background:#777; color:#fff; border:1px solid #2a2f58; border-radius:10px; padding:8px;"></textarea>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" onclick="genTopic()">出す</button>
+      <button class="btn btn-ghost" onclick="copyText('topicOut')">コピー</button>
+    </div>
+
+    <div id="topicOut" class="card" style="background:#444;margin-top:14px;">（ここに話題が表示されます）</div>
+  </div>
+
+  <script>
+    async function genTopic(){
+      const p = new URLSearchParams();
+      const m = document.getElementById('mode').value;
+      const r = document.getElementById('relation').value;
+      const t = document.getElementById('tone').value;
+      const q = document.getElementById('q').value;
+
+      if(m) p.append('mode', m);
+      if(r) p.append('relation', r);
+      if(t) p.append('tone', t);
+      if(q) p.append('q', q);
+
+      const res = await fetch('/wadai/wadai1/random?'+p.toString());
+      const j = await res.json();
+      document.getElementById('topicOut').innerText = j.text || '(結果なし)';
+    }
+  </script>
+
+  <footer>
+
+  </footer>
+   
+</body>
+</html>

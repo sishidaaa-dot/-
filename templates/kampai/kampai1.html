@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+ <head>
+   <meta charset="UTF-8">
+   <title>飲みレベ</title>
+   <link rel="stylesheet" type="text/css" href="stylesheets_kampai/kampai1.css">
+ </head>
+<body>
+  <header>
+  </header>
+
+  <div class="card">
+    <h2>乾杯メーカー（Gemini）</h2>
+
+    <div class="row">
+      <label>シーン</label>
+      <select id="scene">
+        <option value="">指定なし</option>
+        <option>新歓</option><option>追いコン</option><option>打ち上げ</option>
+        <option>懇親会</option><option>送別会</option><option>忘年会</option>
+      </select>
+    </div>
+
+    <div class="card" style="background:#0f1; margin-top:12px;">
+      <label style="display:block; margin-bottom:6px;">自由指示（任意・例: 新人歓迎で5秒で言えるフレンドリーな乾杯）</label>
+      <input id="q" style="width:100%; background:#555; color:#fff; border:1px solid #2a2f58; border-radius:10px; padding:8px;" />
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" onclick="genToast()">もう一つ出す</button>
+      <button class="btn btn-ghost" onclick="copyText('toastOut')">コピー</button>
+    </div>
+
+    <div id="toastOut" class="card" style="background:#0f1;margin-top:14px;">（ここに乾杯の一言が表示されます）</div>
+  </div>
+
+  <script>
+    async function genToast(){
+      const p = new URLSearchParams();
+      const s = document.getElementById('scene').value;
+      const q = document.getElementById('q').value;
+
+      if(s) p.append('scene', s);
+      if(q) p.append('q', q);
+
+      const res = await fetch('/kampai/kampai1/random?'+p.toString());
+      const j = await res.json();
+      document.getElementById('toastOut').innerText = j.text || '(結果なし)';
+    }
+  </script>
+
+  <footer>
+    
+  </footer>
+</body>
+</html>

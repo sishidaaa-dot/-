@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+ <head>
+   <meta charset="UTF-8">
+   <title>飲みレベ</title>
+   <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/top.css') }}">
+ </head>
+<body>
+  <header>
+  </header>
+  
+<!--  コンテンツを一旦仮置きする  -->
+  <div class="first-block" style="padding-top: 50px;">
+    <h1>テンアゲ横丁🍺</h1>  
+    <h3>～テンション上げる。次元も上げる。～</h3>
+
+    <a href="{{ url_for('topics_page') }}">飲み会で使える話題</a>
+    
+    <a href="{{ url_for('toasts_page') }}">飲み会で使える乾杯音頭</a>
+    <a href="{{ url_for('excuses_page') }}">飲み会で使える帰る言い訳</a>
+    <a href="{{ url_for('games_top_page') }}">飲み会で使える飲みゲー</a>
+  </div>
+<!--  コンテンツはここまで  -->
+
+  <footer>	
+  </footer>
+</body>
+</html>

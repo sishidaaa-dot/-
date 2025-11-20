@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+ <head>
+    <meta charset="UTF-8">
+    <title>飲みゲー紹介ジェネレーター</title>
+    <!-- CSSのパスは、実際のファイル構造に合わせて適宜修正してください -->
+    <link rel="stylesheet" type="text/css" href="../stylesheets_nomige/nomige-_shokai.css">
+ </head>
+<body>
+  <header class="header-nav">
+     <!-- TOPページへのリンクを修正 -->
+     <nav><a href="{{ url_for('home') }}">TOP</a></nav>
+  </header>
+
+  <div class="card">
+         <h3>AIが紹介する飲みゲー</h3>
+  </div>
+
+  <div class="row">
+      <label>プレイ時間</label>
+      <select id="duration">
+        <option value="">指定なし</option>
+        <option>長時間かかる</option>
+        <option>短時間でできる</option>
+      </select>
+
+      <label>定番度</label>
+      <select id="popularity">
+        <option value="">指定なし</option>
+        <option>定番の飲みゲー</option>
+        <option>マイナーな飲みゲー</option>
+      </select>
+    </div>
+
+    <div class="card" style="background:#0f1; margin-top:12px;">
+      <label style="display:block; margin-bottom:6px;">自由指示（任意・例: 2人でもできるゲーム）</label>
+      <textarea id="q" style="width:100%; height:72px; background:#0f1; color:#fff; border:1px solid #2a2f58; border-radius:10px; padding:8px;"></textarea>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" onclick="generateGame()">出す</button>
+      <button class="btn btn-ghost" onclick="copyText('gameOut')">コピー</button>
+      <div id="loadingIndicator" style="display:none; margin-left:15px; color:#5cb85c;">生成中...</div>
+    </div>
+
+    <div id="gameOut" class="card" style="background:#0f1;margin-top:14px;">（ここに飲みゲーが紹介されます）</div>
+
+  <script>
+    // クリップボードにコピーする関数
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            console.log('コピーしました！');
+        } catch (err) {
+            console.error('コピーに失敗しました', err);
+        }
+        document.body.removeChild(textarea);
+    }
+
+
+    async function generateGame(){
+      const outputDiv = document.getElementById('gameOut');
+      const loading = document.getElementById('loadingIndicator');
+
+      outputDiv.innerText = '生成中...'; 
+      loading.style.display = 'inline'; 
+
+      const p = new URLSearchParams();
+      // IDが 'duration' と 'popularity' の要素から値を取得
+      const d = document.getElementById('duration').value;
+      const pop = document.getElementById('popularity').value;
+      const q = document.getElementById('q').value;
+
+      if(d) p.append('duration', d);
+      if(pop) p.append('popularity', pop);
+      if(q) p.append('q', q);
+
+      // ★★★ Flaskのapp.pyで定義されている /nomige-_shokai/random にURLを合わせる ★★★
+      try {
+        const res = await fetch('nomige-/nomige-_shokai/random?'+p.toString());
+        
+        if (!res.ok) {
+            outputDiv.innerText = `エラーが発生しました: ${res.status} ${res.statusText}。サーバーのログを確認してください。`;
+            return;
+        }
+        
+        const j = await res.json();
+        // JSONのレスポンスには 'text' キーが含まれることを期待
+        outputDiv.innerText = j.text || '(APIからの応答が空でした)';
+
+      } catch (error) {
+        console.error('Fetch error:', error);
+        outputDiv.innerText = `通信エラーが発生しました: ${error.message}。サーバーが起動しているか確認してください。`;
+      } finally {
+        loading.style.display = 'none'; // ローディング非表示
+      }
+    }
+  </script>
+ <footer>
+
+ </footer>
+   
+</body>
+</html>

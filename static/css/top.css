@@ -1,0 +1,148 @@
+/* -------------------------------------------
+ * 昭和レトロな雰囲気のベーススタイル
+ * ------------------------------------------- */
+
+/* フォント設定 (日本語のレトロ感を出すため丸ゴシック系を優先) */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap');
+
+/* ベースの配色 */
+:root {
+    --retro-dark: #3a2e2d;         /* 深みのある茶色 (文字色, 背景のアクセント) */
+    --retro-paper: #fefcf3;        /* アイボリー/クリーム色 (紙の質感) */
+    --retro-accent-red: #d9534f;   /* くすんだ赤 (ボタン) */
+    --retro-accent-green: #4f7942; /* 深緑 (アクセント) */
+    --retro-shadow: rgba(0, 0, 0, 0.3); /* 柔らかい影 */
+    --retro-border: #9c8e88;       /* 枠線色 */
+}
+
+body {
+    font-family: 'M PLUS Rounded 1c', "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--retro-dark); /* 全体の背景は濃い色 */
+    color: var(--retro-paper);          /* 文字色は淡い色 */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 共通レイアウト (コンテンツの中央寄せ) */
+.first-block, .card, .row {
+    max-width: 600px;
+    width: 90%;
+    margin: 10px auto;
+}
+
+h1, h3 {
+    text-align: center;
+    color: var(--retro-accent-red);
+    text-shadow: 1px 1px 3px var(--retro-shadow);
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+h1 { font-size: 2.5em; }
+h3 { font-size: 1.2em; color: var(--retro-accent-green); }
+
+/* カードスタイル (紙の質感と影) */
+.card {
+    background-color: var(--retro-paper) !important; /* 背景色を上書き */
+    color: var(--retro-dark);
+    padding: 20px;
+    border: 3px solid var(--retro-border);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0px var(--retro-shadow); /* レトロな角影 */
+    text-align: left;
+}
+.card h3 { color: var(--retro-dark); } 
+
+/* ヘッダー/ナビゲーション */
+.header-nav {
+    width: 100%;
+    background-color: var(--retro-accent-green);
+    padding: 10px 0;
+    box-shadow: 0 3px 5px var(--retro-shadow);
+    text-align: center;
+}
+.header-nav a {
+    color: var(--retro-paper);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 15px;
+    border: 1px solid var(--retro-paper);
+    border-radius: 5px;
+}
+
+/* フォーム要素 */
+label {
+    display: inline-block;
+    margin-right: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+select, textarea, .card:not(#topicOut):not(#toastOut):not(#gameOut) {
+    background-color: var(--retro-paper) !important;
+    border: 1px solid var(--retro-border) !important;
+    color: var(--retro-dark) !important;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ボタンのスタイル */
+.btn {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--retro-shadow);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0px var(--retro-shadow);
+}
+
+/* メインボタン (赤のアクセント) */
+.btn:not(.btn-ghost) {
+    background-color: var(--retro-accent-red);
+    color: var(--retro-paper);
+}
+
+/* ゴーストボタン (茶色の枠線) */
+.btn-ghost {
+    background-color: var(--retro-paper);
+    color: var(--retro-dark);
+    border: 2px solid var(--retro-dark);
+}
+
+/* 出力エリアのスタイル */
+#topicOut, #toastOut, #gameOut {
+    background-color: var(--retro-dark) !important;
+    color: var(--retro-paper) !important;
+    font-size: 1.1em;
+    min-height: 50px;
+    white-space: pre-wrap; /* 改行を保持 */
+}
+
+/* top.html のリンクボタン */
+.first-block a {
+    display: block;
+    margin: 15px auto;
+    padding: 15px 25px;
+    background-color: var(--retro-accent-green);
+    color: var(--retro-paper);
+    border: 3px solid var(--retro-dark);
+    border-radius: 8px;
+    text-decoration: none;
+    max-width: 350px;
+    font-size: 1.1em;
+    box-shadow: 4px 4px 0px var(--retro-shadow);
+    text-align: center;
+}
+.first-block a:hover {
+    background-color: #5d8e52; /* 若干濃くする */
+}
